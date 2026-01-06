@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.healthy { background: #10b981; }
+.warning { background: #f59e0b; }
+.error { background: #ef4444; }
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.grid-2cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.location-selector {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+select, input[type="range"] {
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.metric {
+    text-align: center;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 15px;
+}
+
+.metric-label {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.strategy-monsoon { color: #10b981 !important; }
+.strategy-dry { color: #f59e0b !important; }
+.strategy-critical { color: #ef4444 !important; }
+
+.metric-priority {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.metric-priority.LOW { background: #d1fae5; color: #065f46; }
+.metric-priority.MEDIUM { background: #fef3c7; color: #92400e; }
+.metric-priority.HIGH { background: #fecaca; color: #b91c1c; }
+
+.metric-large {
+    display: block;
+    font-size: 48px;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.metric-sub {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.metric-row div {
+    text-align: center;
+    flex: 1;
+}
+
+.crop-primary {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#recommendedCrop {
+    font-size: 36px;
+    font-weight: bold;
+    color: #16a34a;
+    display: block;
+}
+
+#cropConfidence {
+    background: #16a34a;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.action-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.action-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 15px;
+    border-left: 5px solid #10b981;
+}
+
+.step-icon {
+    font-size: 24px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.status-ok { color: #10b981; }
+.status-warning { color: #f59e0b; }
+.status-error { color: #ef4444; }
+
+@media (max-width: 768px) {
+    .grid-2cols {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .location-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #recommendedCrop {
+        font-size: 28px;
+    }
+}

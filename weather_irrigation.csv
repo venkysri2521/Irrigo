@@ -1,0 +1,11 @@
+temperature,humidity,rainfall,irrigate
+28,65,120,YES
+30,60,80,YES
+32,55,40,YES
+26,75,200,NO
+25,80,250,NO
+29,70,150,NO
+33,50,30,YES
+27,68,140,NO
+31,58,60,YES
+24,85,300,NO

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 Vengavasal Precision Agriculture Station</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="station-info">
+                <h1>🌾🚜 VENGAVASAL PAWS-001</h1>
+                <div class="status-badge healthy">LIVE</div>
+                <p>Precision Agriculture Water Management | Climate Enhanced</p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTROLS -->
+        <section class="controls">
+            <div class="location-selector">
+                <select id="locationSelect">
+                    <option value="Vengavasal">Vengavasal</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                </select>
+                <input type="range" id="soilMoisture" min="10" max="80" value="45">
+                <span id="soilValue">45%</span>
+                <button onclick="loadAllData()" class="btn-primary">🔄 Refresh All</button>
+            </div>
+        </section>
+
+        <!-- CLIMATE STATION CARD -->
+        <section class="card climate-card">
+            <h2>🌡️ Climate Strategy</h2>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span class="metric-label">Strategy</span>
+                    <span id="climateStrategy" class="metric-value strategy-monsoon">Loading...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Irrigation Plan</span>
+                    <span id="irrigationPlan" class="metric-value">Loading...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Priority</span>
+                    <span id="priority" class="metric-priority">Loading...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Confidence</span>
+                    <span id="confidence">--%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEATHER + CROP GRID -->
+        <div class="grid-2cols">
+            <!-- WEATHER CARD -->
+            <section class="card weather-card">
+                <h3>🌦️ Live Conditions</h3>
+                <div class="metric-large">
+                    <span id="liveTemp">--°C</span>
+                    <span class="metric-sub">Temp</span>
+                </div>
+                <div class="metric-row">
+                    <div>
+                        <span id="humidity">--%</span>
+                        <span>Humidity</span>
+                    </div>
+                    <div>
+                        <span id="rainfall">--mm</span>
+                        <span>Rain</span>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <div>
+                        <span id="soilMoistureDisplay">--%</span>
+                        <span>Soil</span>
+                    </div>
+                    <div>
+                        <span id="season">--</span>
+                        <span>Season</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CROP RECOMMENDATION -->
+            <section class="card crop-card">
+                <h3>🌱 Recommended Crop</h3>
+                <div class="crop-primary">
+                    <span id="recommendedCrop">muskmelon</span>
+                    <div id="cropConfidence">--%</div>
+                </div>
+                <div class="crop-secondary">
+                    <span>NPK: <span id="npk">N60 P35 K45</span></span>
+                </div>
+            </section>
+        </div>
+
+        <!-- ACTION PLAN -->
+        <section class="card action-card">
+            <h2>📋 Farmer Action Plan</h2>
+            <div class="action-steps">
+                <div class="action-step">
+                    <span class="step-icon">🌾</span>
+                    <span id="cropAction">Plant recommended crop</span>
+                </div>
+                <div class="action-step">
+                    <span class="step-icon">💧</span>
+                    <span id="irrigationAction">Follow climate irrigation plan</span>
+                </div>
+                <div class="action-step">
+                    <span class="step-icon">⏰</span>
+                    <span id="timeAdvice">-- AM/PM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHARTS SECTION -->
+        <section class="charts-section">
+            <div class="card">
+                <h3>📊 Climate vs Irrigation</h3>
+                <canvas id="climateChart"></canvas>
+            </div>
+        </div>
+
+        <!-- STATION STATUS -->
+        <section class="card status-card">
+            <h3>🔧 Station Status</h3>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span>Crop Model</span>
+                    <span id="cropStatus" class="status-ok">✅</span>
+                </div>
+                <div class="status-item">
+                    <span>Climate Model</span>
+                    <span id="climateStatus" class="status-ok">✅</span>
+                </div>
+                <div class="status-item">
+                    <span>OpenWeather</span>
+                    <span id="weatherStatus" class="status-ok">✅</span>
+                </div>
+                <div class="status-item">
+                    <span>Last Update</span>
+                    <span id="lastUpdate">--</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
